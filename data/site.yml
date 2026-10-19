@@ -3,16 +3,16 @@ name: AgrumeStly
 avatar: ""
 
 bio:
-  zh: "欢迎，这里是 AgrumeStly。"
-  en: "Hi, I'm Agrumestly."
+  zh: "Keep on keeping on."
+  en: "Keep on keeping on."
 
 # 标签不随语言切换；链接按这里的顺序显示。
 links:
-  - label: email
+  - label: Email
     url: mailto:agrumestly@gmail.com
   - label: GitHub
     url: https://github.com/agrumestly
-  - label: blog
+  - label: Blog
     url: https://blog.agrumestly.top
   - label: X
     url: https://x.com/agrumestly
@@ -20,16 +20,16 @@ links:
 # 复制整组添加，移动整组排序，删除整组移除；url 留空时不可点击。
 projects:
   - name:
-      zh: "Majcalc · 日麻点数计算器"
-      en: "Majcalc · Japanese Mahjong Points Calculator"
-    description:
-      zh: "用于计算日本麻将点数的小工具。"
-      en: "A tool for calculating Japanese mahjong points."
-    url: https://maj.agrumestly.top
-  - name:
       zh: "Music2Text · 文字音乐播放器生成器"
       en: "Music2Text · Text Music Player Generator"
     description:
       zh: "输入歌名，生成适合分享到社交平台的文字音乐播放器。"
       en: "Enter a song title to generate a text music player for sharing on social media."
     url: https://m2t.agrumestly.top
+  - name:
+      zh: "Majcalc · 日麻点数计算器"
+      en: "Majcalc · Japanese Mahjong Points Calculator"
+    description:
+      zh: "用于计算日本麻将点数的小工具。"
+      en: "A tool for calculating Japanese mahjong points."
+    url: https://maj.agrumestly.top
