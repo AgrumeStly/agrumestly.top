@@ -1,0 +1,35 @@
+# 个人信息；头像路径相对网站根目录，留空使用字母头像。
+name: Agrumestly
+avatar: ""
+
+bio:
+  zh: "欢迎，这里是 Agrumestly。这里放着我的项目，也有博客和联系方式。"
+  en: "Hi, I'm Agrumestly. Here you'll find my projects, blog, and ways to get in touch."
+
+# 标签不随语言切换；链接按这里的顺序显示。
+links:
+  - label: 电子邮件
+    url: mailto:aksadfjh@gmail.com
+  - label: GitHub
+    url: https://github.com/agrumestly
+  - label: 博客
+    url: https://blog.agrumestly.top
+  - label: X
+    url: https://x.com/agrumestly
+
+# 复制整组添加，移动整组排序，删除整组移除；url 留空时不可点击。
+projects:
+  - name:
+      zh: "Majcalc · 日麻点数计算器"
+      en: "Majcalc · Japanese Mahjong Points Calculator"
+    description:
+      zh: "用于计算日本麻将点数的小工具。"
+      en: "A tool for calculating Japanese mahjong points."
+    url: https://maj.agrumestly.top
+  - name:
+      zh: "Music2Text · 文字音乐播放器生成器"
+      en: "Music2Text · Text Music Player Generator"
+    description:
+      zh: "输入歌名，生成适合分享到社交平台的文字音乐播放器。"
+      en: "Enter a song title to generate a text music player for sharing on social media."
+    url: https://m2t.agrumestly.top

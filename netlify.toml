@@ -1,0 +1,11 @@
+# Plain static files: no install or build step is required.
+[build]
+  publish = "."
+  command = ""
+
+# Content edits should be visible after publishing and refreshing.
+[[headers]]
+  for = "/data/site.yml"
+  [headers.values]
+    Content-Type = "application/yaml; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"

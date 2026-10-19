@@ -1,28 +1,31 @@
-function setLanguage(lang) {
-    // 1. 保存选择到本地存储，下次打开还是这个语言
-    localStorage.setItem('preferred-lang', lang);
-
-    // 2. 遍历所有带有 data-i18n 属性的元素
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-            // 如果是 HTML（如包含 <br>），使用 innerHTML；否则用 textContent
-            if (translations[lang][key].includes('<')) {
-                element.innerHTML = translations[lang][key];
-            } else {
-                element.textContent = translations[lang][key];
-            }
-        }
-    });
-
-    // 3. 更新按钮样式
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.style.opacity = btn.getAttribute('onclick').includes(lang) ? "1" : "0.5";
-    });
-}
-
-// 页面加载时初始化语言
-document.addEventListener('DOMContentLoaded', () => {
-    const savedLang = localStorage.getItem('preferred-lang') || 'zh';
-    setLanguage(savedLang);
-});
+/* Fixed interface copy. Daily content belongs in data/site.yml. */
+(() => {
+  'use strict';
+  const defaults = {
+    languageLabel: { zh: '选择语言', en: 'Choose language' },
+    languageZh: { zh: '中文', en: '中文' },
+    languageEn: { zh: 'EN', en: 'EN' },
+    socialsLabel: { zh: '社交与联系', en: 'Social and contact links' },
+    projectsTitle: { zh: '做过的项目', en: 'Projects' },
+    footerTagline: { zh: '记录与创造', en: 'Notes & creations' },
+    pageTitle: { zh: '个人主页', en: 'Personal site' },
+    skipToContent: { zh: '跳到主要内容', en: 'Skip to content' },
+    loadError: { zh: '无法读取 data/site.yml，请检查文件及 YAML 格式后刷新重试。', en: 'Could not read data/site.yml. Check the file and YAML syntax, then refresh.' }
+  };
+  const clean = value => typeof value === 'string' ? value.trim() : '';
+  function resolve(value, language) {
+    for (const candidate of [...new Set([language, 'zh', 'en'])]) {
+      if (clean(value?.[candidate])) return { text: clean(value[candidate]), lang: candidate === 'zh' ? 'zh-CN' : 'en' };
+    }
+    return { text: '', lang: language === 'zh' ? 'zh-CN' : 'en' };
+  }
+  const ui = (key, language) => resolve(defaults[key], language);
+  function preferred() {
+    try { return localStorage.getItem('preferred-lang') === 'en' ? 'en' : 'zh'; }
+    catch { return 'zh'; }
+  }
+  function remember(language) {
+    try { localStorage.setItem('preferred-lang', language); } catch { /* Storage is optional. */ }
+  }
+  window.SiteI18n = Object.freeze({ clean, resolve, ui, preferred, remember });
+})();
