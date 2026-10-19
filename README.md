@@ -54,6 +54,24 @@ GitHub 仓库：`AgrumeStly/agrumestly.top`，生产分支：`main`。根目录 
 
 日常修改 `data/site.yml` 后提交并推送到 `main`，等待 Netlify 部署成功再刷新线上页面。新增头像时一起提交图片。YAML 设置为每次重新验证缓存，无需调整网站源码。
 
+### 一键推送（Windows）
+
+保存修改后，双击项目根目录的 **`push.cmd`**。脚本会检查 YAML 和 JavaScript、获取远端状态、自动提交站点改动并推送到 GitHub `main`，随后由 Netlify 自动部署。需要本机已安装 Git、Node.js，且 Git 已有该仓库的推送权限。窗口会保留成功或错误提示。
+
+只做本地检查、不提交或联网：
+
+```powershell
+node scripts/push.cjs --check
+```
+
+需要自行填写提交说明时：
+
+```powershell
+node scripts/push.cjs --message "更新个人介绍和项目"
+```
+
+默认自动生成带时间的提交说明。脚本覆盖 `index.html`、`css/`、`js/`、`data/`、`assets/`、`scripts/`、`push.cmd`、`netlify.toml`、`README.md` 和 `.gitignore`，包括新增、修改和删除；本地验收报告及截图不会自动上传。没有改动时不创建空提交；上次提交成功但推送失败时，重新运行可继续推送。远端有未同步提交或当前不是 `main` 时停止，避免自动合并和覆盖。
+
 仅改内容时上传 `data/site.yml`；添加头像时同时上传对应图片。首次部署或本轮升级时同步上传 `index.html`、`css/`、`js/i18n.js`、`js/main.js`、`data/site.yml` 和完整 `assets/`，并删除服务器旧内容文件 `data/site.json`。`js/preview.cjs` 和文档不影响线上运行。保留字体、解析库许可证文件。静态托管需允许 `.yml`，建议 MIME 为 `application/yaml; charset=utf-8`。
 
 保存并上传后刷新查看；若托管缓存未更新，使用 Ctrl+F5 或清理该站缓存。页面请求 YAML 不使用浏览器缓存，但服务器/CDN 缓存仍由托管配置决定。
