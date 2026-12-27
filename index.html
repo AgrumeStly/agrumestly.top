@@ -1,32 +1,31 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="">
   <meta name="color-scheme" content="light">
-  <title>个人主页 / Personal site</title>
+  <title>Personal site</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/fonts/serif-sc.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/i18n.js" defer></script>
   <script src="assets/vendor/js-yaml.min.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js" type="module"></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="site-header container">
-    <a class="brand" href="#top" aria-label="个人主页 / Personal site">·</a>
-    <div class="language-switch" role="group" aria-label="选择语言">
-      <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
-      <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
-      <span class="language-indicator" aria-hidden="true"></span>
-    </div>
-  </header>
-  <main id="main" class="container" tabindex="-1" aria-busy="true">
-    <div class="loading-placeholder" aria-hidden="true"></div>
+<body>
+  <div class="backdrops" aria-hidden="true"></div>
+  <div class="ink" aria-hidden="true"></div>
+  <main aria-busy="true">
+    <section class="profile" aria-labelledby="name">
+      <div class="avatar" aria-hidden="true"></div>
+      <h1 id="name"></h1>
+      <p class="bio"></p>
+      <nav aria-label="Social links"></nav>
+    </section>
+    <section class="projects" aria-label="Projects" inert></section>
+    <button class="home" aria-label="Back to profile" hidden></button>
+    <button class="down" aria-label="Explore projects" hidden></button>
   </main>
-  <footer class="site-footer container"></footer>
-  <noscript><p class="container">请启用 JavaScript 以读取主页内容。 / Please enable JavaScript to load this site.</p></noscript>
+  <noscript>Please enable JavaScript to view this site.</noscript>
 </body>
 </html>

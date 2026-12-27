@@ -24,13 +24,10 @@ function git(args, inherit = false) {
 }
 const allowed = file => candidates.some(candidate => file === candidate || file.startsWith(`${candidate}/`));
 const mapping = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-function localized(value, label, required = false) {
+function validateText(value, label, required = false) {
   if (value == null && !required) return;
-  if (!mapping(value)) throw new Error(`${label} 必须使用 zh/en 结构。`);
-  for (const code of ['zh', 'en']) {
-    if (value[code] != null && typeof value[code] !== 'string') throw new Error(`${label}.${code} 必须是文字，请用引号包住。`);
-  }
-  if (required && !['zh', 'en'].some(code => value[code]?.trim())) throw new Error(`${label} 至少填写一种语言。`);
+  if (typeof value !== 'string') throw new Error(`${label} 必须是文字，请用引号包住。`);
+  if (required && !value.trim()) throw new Error(`${label} 不能为空。`);
 }
 function validateContent() {
   const context = {};
@@ -41,7 +38,7 @@ function validateContent() {
   });
   if (!mapping(data) || typeof data.name !== 'string' || !data.name.trim()) throw new Error('data/site.yml：name 不能为空，且必须是文字。');
   if (data.avatar != null && typeof data.avatar !== 'string') throw new Error('avatar 必须是图片路径或空字符串。');
-  localized(data.bio, 'bio');
+  validateText(data.bio, 'bio');
   for (const key of ['links', 'projects']) {
     if (data[key] != null && !Array.isArray(data[key])) throw new Error(`${key} 必须是列表，空列表写成 []。`);
   }
@@ -51,9 +48,10 @@ function validateContent() {
   for (const [index, project] of (data.projects || []).entries()) {
     const label = `projects 第 ${index + 1} 项`;
     if (!mapping(project)) throw new Error(`${label} 格式错误。`);
-    localized(project.name, `${label} name`, true);
-    localized(project.description, `${label} description`);
-    if (project.url != null && typeof project.url !== 'string') throw new Error(`${label} url 必须是文字。`);
+    validateText(project.name, `${label} name`, true);
+    validateText(project.description, `${label} description`);
+    validateText(project.url, `${label} url`);
+    validateText(project.image, `${label} image`);
   }
   console.log(`YAML 检查通过：${(data.projects || []).length} 个项目，${(data.links || []).length} 个链接。`);
 }
