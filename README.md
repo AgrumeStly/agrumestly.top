@@ -8,7 +8,9 @@
 
 ## 修改内容
 
-日常只需编辑 `data/site.yml`。name、bio 为普通英文文本，avatar 指向本地头像。更换头像和网页图标时，更新 `assets/images/portrait-*.png`。512 像素用于头像，16、32、48 像素用于标签页，180 像素用于 Apple 主屏幕。links 按顺序填写 label 与 url。项目顺序就是滚轮顺序，在 projects 下按下例添加，缩进使用空格。
+头像固定链接为 [https://agrumestly.top/avatar](https://agrumestly.top/avatar)。外站可以直接使用 `<img src="https://agrumestly.top/avatar" alt="AgrumeStly">`。换头像时只需替换 `assets/images/portrait-512.png`（建议 512×512 PNG）并发布，保留 `data/site.yml` 中的 `avatar: /avatar`。浏览器重新请求时会验证缓存，第三方图片代理可能延迟刷新。标签页和 Apple 主屏幕图标仍使用独立的 16、32、48、180 像素文件。
+
+日常文字内容只需编辑 `data/site.yml`。name、bio 为普通英文文本。links 按顺序填写 label 与 url。项目顺序就是滚轮顺序，在 projects 下按下例添加，缩进使用空格。
 
 ```yaml
   - name: Sumi

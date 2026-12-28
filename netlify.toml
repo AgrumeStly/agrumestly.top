@@ -3,6 +3,24 @@
   publish = "."
   command = ""
 
+# Keep the public image URL stable when replacing the portrait.
+[[redirects]]
+  from = "/avatar"
+  to = "/assets/images/portrait-512.png"
+  status = 200
+
+[[headers]]
+  for = "/avatar"
+  [headers.values]
+    Cache-Control = "public, no-cache, must-revalidate"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/assets/images/portrait-512.png"
+  [headers.values]
+    Cache-Control = "public, no-cache, must-revalidate"
+    Access-Control-Allow-Origin = "*"
+
 # Content edits should be visible after publishing and refreshing.
 [[headers]]
   for = "/data/site.yml"

@@ -10,7 +10,8 @@ const server = http.createServer((request, response) => {
   let file;
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    file = path.resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
+    const asset = pathname === '/avatar' ? '/assets/images/portrait-512.png' : pathname;
+    file = path.resolve(root, `.${asset === '/' ? '/index.html' : asset}`);
     if (!file.startsWith(root + path.sep) || pathname.split(/[\\/]/).some(part => part.startsWith('.')) || !types[path.extname(file)]) throw new Error('Not a public asset.');
   } catch {
     response.writeHead(404).end('Not found');
@@ -19,7 +20,8 @@ const server = http.createServer((request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405).end(); return; }
   fs.stat(file, (error, stat) => {
     if (error || !stat.isFile()) { response.writeHead(404).end('Not found'); return; }
-    response.writeHead(200, { 'Content-Type': types[path.extname(file)], 'Cache-Control': 'no-store' });
+    response.writeHead(200, { 'Content-Type': types[path.extname(file)], 'Cache-Control': 'no-store',
+      ...(file === path.join(root, 'assets/images/portrait-512.png') ? { 'Access-Control-Allow-Origin': '*' } : {}) });
     if (request.method === 'HEAD') { response.end(); return; }
     const stream = fs.createReadStream(file);
     stream.on('error', () => response.destroy());
