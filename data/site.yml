@@ -1,6 +1,6 @@
 # 个人信息；头像路径相对网站根目录，留空使用字母头像。
 name: AgrumeStly
-avatar: assets/images/avatar.jpg
+avatar: assets/images/portrait-512.png
 
 bio: "Keep on keeping on."
 

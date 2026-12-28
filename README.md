@@ -8,7 +8,7 @@
 
 ## 修改内容
 
-日常只需编辑 `data/site.yml`。name、bio 为普通英文文本，avatar 指向本地保存的 GitHub 头像。更换 GitHub 头像后，如要同步请更新 assets/images/avatar.jpg。links 按顺序填写 label 与 url。项目顺序就是滚轮顺序，在 projects 下按下例添加，缩进使用空格。
+日常只需编辑 `data/site.yml`。name、bio 为普通英文文本，avatar 指向本地头像。更换头像和网页图标时，更新 `assets/images/portrait-*.png`。512 像素用于头像，16、32、48 像素用于标签页，180 像素用于 Apple 主屏幕。links 按顺序填写 label 与 url。项目顺序就是滚轮顺序，在 projects 下按下例添加，缩进使用空格。
 
 ```yaml
   - name: Sumi
