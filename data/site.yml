@@ -18,18 +18,14 @@ links:
 # 整组增删或移动项目。url 留空时不可点击，image 留空时不显示预览。
 projects:
   - name: HanDuctus
-    description: "Explore Chinese calligraphy stroke by stroke."
+    description: "An open-source database and rendering library for historical Chinese calligraphy, featuring digitized original ink traces, stroke sequencing, and programmable animated rendering."
     url: https://agrumestly.github.io/HanDuctus/
     image: assets/images/hanductus.webp
-  - name: Music2Text
-    description: "Turn a song title into a text player you can share."
-    url: https://m2t.agrumestly.top
-    image: assets/images/music2text.webp
-  - name: Majcalc
-    description: "Calculate scores for Japanese riichi mahjong."
-    url: https://maj.agrumestly.top
-    image: assets/images/majcalc.webp
   - name: Sumi
     description: "A minimalist Hexo theme for my blog."
     url: https://github.com/AgrumeStly/hexo-theme-sumi
     image: assets/images/sumi.webp
+  - name: Music2Text
+    description: "Turn a song title into a text player you can share. Inspired by Anna."
+    url: https://m2t.agrumestly.top
+    image: assets/images/music2text.webp
